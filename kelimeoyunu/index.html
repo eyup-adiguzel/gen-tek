@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiCube 3D — Eğlenceli İngilizce & Türkçe Kelime Akademisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Fullscreen Interactive 3D Floating Cubes Background -->
+  <div id="bg-3d-container" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation & Student HUD -->
+  <header class="top-hud">
+    <div class="brand-block">
+      <div class="logo-cube-icon">
+        <span>L</span>
+      </div>
+      <div>
+        <h1 class="brand-title">LEXICUBE <span class="badge-3d">3D</span></h1>
+        <p class="brand-sub">Kelime & Terim Macerası</p>
+      </div>
+    </div>
+
+    <!-- Language & Level Selector -->
+    <div class="mode-controls">
+      <div class="lang-switch" role="group" aria-label="Oyun Dili">
+        <button id="lang-en" class="lang-btn active" data-lang="en" title="İngilizce Kelimeler">
+          EN • İngilizce
+        </button>
+        <button id="lang-tr" class="lang-btn" data-lang="tr" title="Türkçe Kelimeler">
+          TR • Türkçe
+        </button>
+      </div>
+
+      <div class="level-pills" role="group" aria-label="Zorluk Seviyesi">
+        <button class="lvl-pill active" data-level="A1">A1</button>
+        <button class="lvl-pill" data-level="A2">A2</button>
+        <button class="lvl-pill" data-level="B1">B1</button>
+        <button class="lvl-pill" data-level="B2">B2</button>
+        <button class="lvl-pill" data-level="C1">C1</button>
+        <button class="lvl-pill free-pill" data-level="FREE">🎲 Serbest Mod</button>
+      </div>
+    </div>
+
+    <!-- Student Progress & Modal Triggers -->
+    <div class="hud-stats-actions">
+      <div class="player-level-chip" id="open-abilities-chip" title="Seviye ve Özel Yeteneklerini Gör">
+        <div class="lvl-orb" id="hud-player-level">1</div>
+        <div class="xp-info">
+          <div class="xp-top-row">
+            <span id="hud-rank-title">Çırak Kaşif</span>
+            <span id="hud-xp-text">0 / 100 XP</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="hud-xp-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-pill coin-pill" title="Altın Bakiyen (İpucu almak için kullanılır)">
+        <span class="stat-icon">🪙</span>
+        <span id="hud-coins">120</span>
+      </div>
+
+      <div class="stat-pill score-pill" title="Toplam Puan ve Seri">
+        <span class="stat-icon">🏆</span>
+        <span id="hud-score">0</span>
+        <span class="streak-tag" id="hud-streak">🔥0</span>
+      </div>
+
+      <nav class="nav-actions">
+        <button class="icon-action-btn" id="btn-dictionary" title="Sözlük ve Öğrenilmiş Kelimeler">
+          📚 <span>Sözlük</span>
+          <small class="count-badge" id="learned-count-badge">0</small>
+        </button>
+        <button class="icon-action-btn" id="btn-abilities" title="Seviye Yetenekleri">
+          ⚡ <span>Yetenekler</span>
+        </button>
+        <button class="icon-action-btn" id="btn-scoreboard" title="Puan ve Skor Tablosu">
+          🥇 <span>Skorlar</span>
+        </button>
+        <button class="icon-action-btn icon-only" id="btn-sound" title="Ses Efektleri Aç/Kapat">
+          🔊
+        </button>
+        <button class="icon-action-btn icon-only" id="btn-help" title="Nasıl Oynanır?">
+          ❓
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main 3-Column 3D Game Arena -->
+  <main class="arena-layout">
+    <!-- LEFT PANEL: 3D Hangman-style "LexiBot Balon Muhafızı" + Unlocked Special Abilities -->
+    <aside class="side-panel guardian-panel">
+      <div class="panel-card guardian-card">
+        <div class="card-header-row">
+          <span class="panel-tag">🤖 3D BALON MUHAFIZI</span>
+          <span class="lives-pill" id="lives-indicator">🎈 5 / 5 Hak</span>
+        </div>
+
+        <div id="guardian-3d-stage" class="guardian-stage"></div>
+
+        <div class="bot-speech-bubble" id="bot-speech">
+          Merhaba! Önce üstteki <strong>terim anlamını</strong> oku, balonlarım patlamadan kelimeyi 5 hakta bul!
+        </div>
+      </div>
+
+      <!-- Unlocked Special Abilities Bar (Level Perks!) -->
+      <div class="panel-card abilities-quick-card">
+        <div class="card-header-row">
+          <span class="panel-tag">⚡ ÖZEL YETENEKLERİM</span>
+          <button class="text-link-btn" id="btn-see-all-perks">Tümü →</button>
+        </div>
+        <p class="panel-hint-text">Seviye atladıkça yeni özel güçler açılır!</p>
+        <div id="active-abilities-list" class="abilities-mini-list">
+          <!-- Populated dynamically by game.js -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE: Term Definition Card + 3D Cube Wordle Grid + 3D Keyboard -->
+    <section class="center-stage">
+      <!-- Upfront Term Definition / Clue Card -->
+      <div class="clue-card-3d" id="clue-card">
+        <div class="clue-meta-row">
+          <div class="clue-badges">
+            <span class="cefr-badge" id="clue-level-badge">EN • A1</span>
+            <span class="category-badge" id="clue-category-badge">Kategori</span>
+            <span class="length-badge" id="clue-length-badge">5 Harf</span>
+          </div>
+          <button class="skip-word-btn" id="btn-new-word" title="Yeni kelimeye geç">
+            🔄 Yeni Kelime
+          </button>
+        </div>
+
+        <div class="clue-label">📖 TERİM ANLAMI / İPUCU TANIMI:</div>
+        <p class="clue-definition-text" id="clue-definition">
+          Kelime yükleniyor...
+        </p>
+
+        <!-- Extra Hint / Example Box (Revealed by Coin Hint or Lv.7 Perk) -->
+        <div class="extra-clue-box hidden" id="extra-clue-box">
+          <span class="extra-clue-tag">💡 Ek İpucu Cümlesi:</span>
+          <span id="extra-clue-text"></span>
+        </div>
+      </div>
+
+      <!-- 3D Wordle Cube Board -->
+      <div class="board-3d-perspective">
+        <div id="cube-grid" class="cube-grid" role="grid" aria-label="Kelime Tahmin Küpleri">
+          <!-- 5 rows of 3D cubes rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Color Legend -->
+      <div class="color-legend">
+        <span><i class="dot dot-green"></i> Doğru Harf & Doğru Yer</span>
+        <span><i class="dot dot-yellow"></i> Doğru Harf, Farklı Yer</span>
+        <span><i class="dot dot-gray"></i> Kelimede Yok</span>
+      </div>
+
+      <!-- Mechanical 3D Keyboard -->
+      <div id="keyboard-3d" class="keyboard-3d" aria-label="3D Sanal Klavye">
+        <!-- Rendered dynamically for EN or TR alphabet -->
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Coin Hint Shop & Student Progress -->
+    <aside class="side-panel shop-panel">
+      <div class="panel-card shop-card">
+        <div class="card-header-row">
+          <span class="panel-tag">🛒 İPUCU DÜKKÂNI</span>
+          <span class="shop-balance">🪙 <strong id="shop-coins">120</strong></span>
+        </div>
+        <p class="panel-hint-text">Kazandığın altınlarla stratejik ipuçları satın al!</p>
+
+        <div class="hint-buttons-stack">
+          <button class="hint-shop-btn" id="hint-reveal-letter">
+            <div class="hint-icon green-glow">🟩</div>
+            <div class="hint-details">
+              <strong>Yeşil Harf Aç</strong>
+              <small>Doğru yerdeki 1 harfi sabitler</small>
+            </div>
+            <span class="hint-price" id="price-letter">🪙 30</span>
+          </button>
+
+          <button class="hint-shop-btn" id="hint-eliminate-keys">
+            <div class="hint-icon amber-glow">🧹</div>
+            <div class="hint-details">
+              <strong>Harf Eleme</strong>
+              <small>Klavyeden 3 yanlış harfi siler</small>
+            </div>
+            <span class="hint-price" id="price-eliminate">🪙 20</span>
+          </button>
+
+          <button class="hint-shop-btn" id="hint-example-sentence">
+            <div class="hint-icon cyan-glow">💬</div>
+            <div class="hint-details">
+              <strong>Örnek Cümle & İpucu</strong>
+              <small>Boşluklu cümle + son harf tüyosu</small>
+            </div>
+            <span class="hint-price" id="price-sentence">🪙 15</span>
+          </button>
+
+          <button class="hint-shop-btn" id="hint-extra-attempt">
+            <div class="hint-icon purple-glow">🎈</div>
+            <div class="hint-details">
+              <strong>+1 Deneme Balonu</strong>
+              <small>6. tahmin satırı ve balon ekler</small>
+            </div>
+            <span class="hint-price" id="price-extra">🪙 45</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Mastery Progress Card -->
+      <div class="panel-card mastery-card">
+        <div class="card-header-row">
+          <span class="panel-tag">🎓 ÖĞRENCİ GELİŞİMİ</span>
+          <span class="mastery-percent" id="mastery-percent">0%</span>
+        </div>
+        <div class="cefr-mini-bars" id="cefr-mini-bars">
+          <!-- A1-C1 mini progress bars -->
+        </div>
+        <div class="next-unlock-banner" id="next-unlock-banner">
+          🔒 <strong>Seviye 2 Hedefi:</strong> Radar Sezgisi yeteneğini açmak için kelime çöz!
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: ROUND RESULT (WIN / LOSE + WORD MASTERY CARD)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="round-modal">
+    <div class="modal-card result-modal-card">
+      <div class="result-banner" id="result-banner-icon">🎉</div>
+      <h2 id="result-title">Harika Tahmin!</h2>
+      <p id="result-subtitle" class="result-subtitle">Kelimeyi 2. denemede buldun!</p>
+
+      <div class="word-reveal-showcase">
+        <div class="showcase-top">
+          <span class="cefr-badge" id="res-word-badge">EN • B1</span>
+          <button class="speak-btn" id="btn-speak-result" title="Sesli Telaffuzu Dinle">
+            🔊 Dinle
+          </button>
+        </div>
+        <div class="showcase-word" id="res-word-text">APPLE</div>
+        <div class="showcase-translation" id="res-word-translation">Anlamı: Elma</div>
+        <p class="showcase-definition" id="res-word-definition"></p>
+        <div class="showcase-example" id="res-word-example"></div>
+      </div>
+
+      <div class="reward-chips" id="reward-chips">
+        <div class="reward-chip">+<span id="rew-score">150</span> Puan</div>
+        <div class="reward-chip gold">+<span id="rew-coins">25</span> 🪙 Altın</div>
+        <div class="reward-chip xp">+<span id="rew-xp">40</span> ⚡ XP</div>
+      </div>
+
+      <div class="modal-footer-btns">
+        <button class="secondary-3d-btn" id="btn-result-dict">📚 Sözlüğüm</button>
+        <button class="primary-3d-btn" id="btn-next-round">Sıradaki Kelime ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: LEVEL UP & NEW SPECIAL ABILITY UNLOCKED!
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="levelup-modal">
+    <div class="modal-card levelup-modal-card">
+      <div class="levelup-burst">🌟</div>
+      <span class="unlock-kicker">SEVİYE ATLADIN!</span>
+      <h2 id="levelup-heading">Seviye 2 Oldun!</h2>
+      <p class="result-subtitle">Yeni bir öğrenci özel yeteneği kazandın:</p>
+
+      <div class="unlocked-perk-box">
+        <div class="perk-big-icon" id="levelup-perk-icon">📡</div>
+        <div>
+          <h3 id="levelup-perk-name">Radar Sezgisi</h3>
+          <p id="levelup-perk-desc">Her kelimede 1 kez ÜCRETSİZ olarak kelimenin içinde geçen sarı bir harfi tespit eder!</p>
+        </div>
+      </div>
+
+      <div class="reward-chips">
+        <div class="reward-chip gold">+40 🪙 Seviye Ödülü</div>
+      </div>
+
+      <button class="primary-3d-btn full-width" id="btn-close-levelup">Harika! Devam Et 🚀</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: DICTIONARY & LEARNED WORDS (SÖZLÜK & ÖĞRENİLENLER)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="dictionary-modal">
+    <div class="modal-card wide-modal-card">
+      <div class="modal-top-bar">
+        <div>
+          <h2>📚 Kelime Sözlüğü & Öğrenilen Kelimeler</h2>
+          <p class="modal-desc">Çözdüğün kelimeler otomatik olarak öğrenilenler koleksiyonuna eklenir ve telaffuzlarını dinleyebilirsin.</p>
+        </div>
+        <button class="close-modal-btn" data-close="dictionary-modal">✕</button>
+      </div>
+
+      <div class="dict-toolbar">
+        <div class="dict-tabs">
+          <button class="dict-tab active" data-dtab="learned">✅ Öğrenilen Kelimeler (<span id="tab-learned-count">0</span>)</button>
+          <button class="dict-tab" data-dtab="all">📖 Tüm Kelime Bankası (<span id="tab-all-count">0</span>)</button>
+          <button class="dict-tab" data-dtab="flashcard">🃏 Flashcard Tekrar</button>
+        </div>
+
+        <div class="dict-filters">
+          <select id="dict-lang-filter">
+            <option value="all">Tüm Diller (EN & TR)</option>
+            <option value="en">🇬🇧 İngilizce</option>
+            <option value="tr">🇹🇷 Türkçe</option>
+          </select>
+          <select id="dict-level-filter">
+            <option value="all">Tüm Seviyeler (A1-C1)</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+          </select>
+          <input type="search" id="dict-search" placeholder="Kelime veya anlam ara..." />
+        </div>
+      </div>
+
+      <div id="dict-list-container" class="dict-grid-list">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Flashcard Study Mode View -->
+      <div id="flashcard-study-view" class="flashcard-study-view hidden">
+        <div class="flashcard-3d-wrap" id="flashcard-3d-wrap">
+          <div class="flashcard-3d-inner" id="flashcard-3d-inner">
+            <div class="flashcard-face flashcard-front">
+              <span class="cefr-badge" id="fc-badge">EN • A1</span>
+              <h3 id="fc-word">APPLE</h3>
+              <p class="fc-tap-hint">Kartı çevirip terim anlamını görmek için tıkla 🔄</p>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <strong id="fc-translation">Elma</strong>
+              <p id="fc-definition"></p>
+              <small id="fc-example"></small>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button class="secondary-3d-btn" id="fc-prev">◀ Önceki</button>
+          <button class="secondary-3d-btn" id="fc-speak">🔊 Seslendir</button>
+          <span id="fc-counter">1 / 1</span>
+          <button class="primary-3d-btn" id="fc-next">Sonraki ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: SPECIAL ABILITIES TREE (SEVİYE YETENEKLERİ)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="abilities-modal">
+    <div class="modal-card wide-modal-card">
+      <div class="modal-top-bar">
+        <div>
+          <h2>⚡ Seviye Özel Yetenek Ağacı</h2>
+          <p class="modal-desc">Her yeni seviyeye ulaştığında sana özel aktif veya pasif bir süper yetenek açılır!</p>
+        </div>
+        <button class="close-modal-btn" data-close="abilities-modal">✕</button>
+      </div>
+
+      <div id="abilities-tree-grid" class="abilities-tree-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: SCOREBOARD & STUDENT LEADERBOARD (PUAN TABLOSU)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="scoreboard-modal">
+    <div class="modal-card wide-modal-card">
+      <div class="modal-top-bar">
+        <div>
+          <h2>🏆 Öğrenci Puan & Liderlik Tablosu</h2>
+          <p class="modal-desc">Kelimeleri az denemede çöz, seri yakala ve 3D podyumda zirveye yerleş!</p>
+        </div>
+        <button class="close-modal-btn" data-close="scoreboard-modal">✕</button>
+      </div>
+
+      <div class="profile-name-bar">
+        <label for="student-name-input">👤 Öğrenci Adın:</label>
+        <input type="text" id="student-name-input" maxlength="20" placeholder="Adını yaz..." />
+        <button class="secondary-3d-btn" id="btn-save-name">Kaydet</button>
+      </div>
+
+      <div class="stats-kpi-grid">
+        <div class="kpi-box">
+          <span class="kpi-val" id="stat-total-score">0</span>
+          <span class="kpi-lbl">Toplam Puan</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-val" id="stat-words-won">0</span>
+          <span class="kpi-lbl">Çözülen Kelime</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-val" id="stat-win-rate">0%</span>
+          <span class="kpi-lbl">Başarı Oranı</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-val" id="stat-best-streak">0</span>
+          <span class="kpi-lbl">En İyi Seri 🔥</span>
+        </div>
+      </div>
+
+      <!-- 3D Podium + Leaderboard Table -->
+      <div id="podium-3d-row" class="podium-3d-row"></div>
+      <div id="leaderboard-list" class="leaderboard-list"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: HOW TO PLAY (NASIL OYNANIR?)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="help-modal">
+    <div class="modal-card">
+      <div class="modal-top-bar">
+        <h2>❓ LexiCube 3D Nasıl Oynanır?</h2>
+        <button class="close-modal-btn" data-close="help-modal">✕</button>
+      </div>
+
+      <div class="help-steps">
+        <div class="help-step">
+          <span class="help-num">1</span>
+          <div>
+            <strong>Önce Terim Anlamını Oku:</strong> Ekranın üstündeki kartta kelimenin <em>terim anlamı / tanımı</em>, seviyesi (A1–C1 veya Serbest Mod) ve harf sayısı verilir.
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">2</span>
+          <div>
+            <strong>5 Deneme Hakkı & 3D Balon Muhafızı:</strong> Kelimeyi bulmak için <strong>5 deneme hakkın</strong> var. Her yanlış tahminde robotumuzun bir balonu patlar!
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">3</span>
+          <div>
+            <strong>Renkli 3D Küp İpuçları (Wordle Mantığı):</strong>
+            <div class="help-cubes-demo">
+              <span class="demo-cube green">K</span> Doğru harf, doğru yerde!
+              <span class="demo-cube yellow">A</span> Doğru harf, ama yeri farklı!
+              <span class="demo-cube gray">Z</span> Bu harf kelimede yok.
+            </div>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">4</span>
+          <div>
+            <strong>Altınla İpucu & Seviye Yetenekleri:</strong> Kazandığın altınlarla <em>İpucu Dükkânından</em> harf açabilir, her seviye atladığında açılan <strong>Özel Yeteneklerini</strong> ücretsiz kullanabilirsin!
+          </div>
+        </div>
+      </div>
+
+      <button class="primary-3d-btn full-width" data-close="help-modal">Anladım, Başlayalım! 🎮</button>
+    </div>
+  </div>
+
+  <!-- Three.js CDN (with built-in offline fallback in scene3d.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/words.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

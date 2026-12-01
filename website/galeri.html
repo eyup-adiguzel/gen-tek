@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerçek Fotoğraf Arşivi ve Kültürel Miras | Onikişubat Atlası</title>
+  <meta name="description" content="Onikişubat ilçesine ait gerçek fotoğraflardan oluşan belgesel galeri: Başkonuş Yaylası, Menzelet Barajı, Döngel Mağaraları, Ceyhan Taş Köprüsü, Yamaçtepe ve tarihi arşiv." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Üst Bilgi Şeridi -->
+  <div class="top-ribbon">
+    <div class="container">
+      <div class="top-ribbon-meta">
+        <span class="top-ribbon-badge">★ Belgesel Fotoğraf Koleksiyonu</span>
+        <span>18 Doğrulanmış Gerçek Saha ve Arşiv Fotoğrafı (Wikimedia Commons)</span>
+      </div>
+      <div class="top-ribbon-meta">
+        <span>Tam Ekran İnceleme İçin Fotoğraflara Tıklayın</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ana Navigasyon -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-emblem">12Ş</div>
+        <div class="brand-text">
+          <span class="brand-title">Onikişubat Atlası</span>
+          <span class="brand-subtitle">Tarih • Coğrafya • Kent Verileri</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+        ☰ Menü
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="tarih.html">Tarihçe</a></li>
+        <li><a href="veriler.html">Veriler &amp; İstatistikler</a></li>
+        <li><a href="dogal-ve-tarihi-yerler.html">Doğal &amp; Tarihi Yerler</a></li>
+        <li><a href="galeri.html" class="active">Fotoğraf Arşivi</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Alt Sayfa Başlık Alanı -->
+  <section class="page-hero">
+    <img src="assets/images/menzelet-golu.jpg" alt="Menzelet Baraj Gölü - Onikişubat" class="page-hero-bg" />
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Sayfa Yolu">
+        <a href="index.html">Ana Sayfa</a>
+        <span>/</span>
+        <span>Gerçek Fotoğraf Arşivi</span>
+      </nav>
+      <h1>Gerçek Karelerle Onikişubat Görsel Arşivi</h1>
+      <p>
+        1897 tarihli Süleymanlı (Zeytun) arşiv kaydından Geç Hitit bazalt kabartmalarına, Yunus Emre ve Yamaçtepe mahallelerinden Başkonuş zirvesine kadar tamamı gerçek fotoğraflardan oluşan seçki.
+      </p>
+    </div>
+  </section>
+
+  <!-- Galeri Bölümü -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow-crimson">Etkileşimli Fotoğraf Galerisi</span>
+        <h2>Bölgelere ve Temalara Göre Gerçek Fotoğraflar</h2>
+        <p>Herhangi bir fotoğrafa tıklayarak tam ekran (Lightbox) modunda büyütebilir, klavyedeki sol/sağ yön tuşlarıyla kareler arasında geçiş yapabilirsiniz.</p>
+      </div>
+
+      <!-- Filtre Düğmeleri -->
+      <div class="filter-bar" data-filter-group data-filter-target=".gallery-item">
+        <button class="filter-btn active" data-filter="all">Tüm Fotoğraflar (18)</button>
+        <button class="filter-btn" data-filter="kent">Kent &amp; Mahalle Dokusu</button>
+        <button class="filter-btn" data-filter="doga">Yayla, Mağara &amp; Barajlar</button>
+        <button class="filter-btn" data-filter="tarih">Tarihi Eserler &amp; Arşiv</button>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- 1 -->
+        <div class="gallery-item" data-category="kent" data-lightbox
+             data-src="assets/images/onikisubat-yunusemre.jpg"
+             data-title="Yunus Emre Mahallesi ve Ahır Dağı Panoraması"
+             data-desc="Onikişubat ilçesinin modern kentsel yerleşim dokusu ve arka planda yükselen Ahır Dağı etekleri (Wikimedia Commons).">
+          <img src="assets/images/onikisubat-yunusemre.jpg" alt="Yunus Emre Mahallesi, Onikişubat" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Yunus Emre Mahallesi &amp; Ahır Dağı</h4>
+            <span>Kent Dokusu • Onikişubat Merkez</span>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="gallery-item" data-category="doga" data-lightbox
+             data-src="assets/images/baskonus-gol.jpg"
+             data-title="Başkonuş Dağı Yayla Göleti"
+             data-desc="Onikişubat sınırlarındaki Başkonuş Yaylası’nda sedir ve göknar ağaçlarıyla çevrili dağ göleti (Wikimedia Commons).">
+          <img src="assets/images/baskonus-gol.jpg" alt="Başkonuş Dağı Göleti" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Başkonuş Yaylası Göleti</h4>
+            <span>Doğa • ~1.350 m Rakım</span>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="gallery-item" data-category="tarih" data-lightbox
+             data-src="assets/images/ceyhan-tas-kopru.jpg"
+             data-title="Tarihi Ceyhan (Taş) Köprüsü"
+             data-desc="Ceyhan Nehri üzerinde yükselen 6 sivri kemerli, 158 metre uzunluğundaki Dulkadirli/Osmanlı dönemi taş köprüsü, Onikişubat (Wikimedia Commons).">
+          <img src="assets/images/ceyhan-tas-kopru.jpg" alt="Tarihi Ceyhan Köprüsü" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Tarihi Ceyhan Taş Köprüsü</h4>
+            <span>Tarihi Miras • Ceyhan Nehri</span>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="gallery-item" data-category="doga" data-lightbox
+             data-src="assets/images/menzelet-baraji.jpg"
+             data-title="Menzelet Barajı ve Ceyhan Kanyonu"
+             data-desc="Onikişubat ilçesinde Ceyhan Nehri üzerine inşa edilen kaya dolgu tipindeki Menzelet Barajı ve sarp kanyon yamaçları (Wikimedia Commons).">
+          <img src="assets/images/menzelet-baraji.jpg" alt="Menzelet Barajı" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Menzelet Barajı ve Vadisi</h4>
+            <span>Su Havzası • Onikişubat</span>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="gallery-item" data-category="doga" data-lightbox
+             data-src="assets/images/dongel-magaralari.jpg"
+             data-title="Döngel Mağaraları Sarp Kayalıkları"
+             data-desc="Paleolitik dönemden itibaren barınak olarak kullanılan üç katlı karstik Döngel Mağaraları, Onikişubat (Wikimedia Commons).">
+          <img src="assets/images/dongel-magaralari.jpg" alt="Döngel Mağaraları" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Döngel Mağaraları</h4>
+            <span>Arkeoloji &amp; Doğa • Döngel Mah.</span>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="gallery-item" data-category="tarih" data-lightbox
+             data-src="assets/images/hitit-kabartmasi.jpg"
+             data-title="Gurgum Krallığı Dönemi Geç Hitit Bazalt Kabartması"
+             data-desc="MÖ 9.–8. yüzyıl Geç Hitit şehir devleti Marqas (Gurgum) dönemine ait bazalt ziyafet sahnesi steli, Kahramanmaraş Müzesi (Wikimedia Commons).">
+          <img src="assets/images/hitit-kabartmasi.jpg" alt="Kahramanmaraş Hitit Kabartması" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Geç Hitit Bazalt Kabartması</h4>
+            <span>Antik Çağ • Gurgum Krallığı (Marqas)</span>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="gallery-item" data-category="kent" data-lightbox
+             data-src="assets/images/onikisubat-yamactepe.jpg"
+             data-title="Yamaçtepe Mahallesi Yerleşim Görünümü"
+             data-desc="Onikişubat’ın batı-kuzey yamaçlarındaki modern konut gelişim bölgelerinden Yamaçtepe Mahallesi (Wikimedia Commons).">
+          <img src="assets/images/onikisubat-yamactepe.jpg" alt="Yamaçtepe Mahallesi" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Yamaçtepe Mahallesi</h4>
+            <span>Kent Dokusu • Onikişubat</span>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="gallery-item" data-category="doga" data-lightbox
+             data-src="assets/images/baskonus-orman.jpg"
+             data-title="Başkonuş Dağı Sedir ve Göknar Ormanları"
+             data-desc="Akdeniz ile İç Anadolu geçiş kuşağında zengin oksijen deposu Başkonuş orman ekosistemi (Wikimedia Commons).">
+          <img src="assets/images/baskonus-orman.jpg" alt="Başkonuş Dağı Ormanları" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Başkonuş Sedir Ormanları</h4>
+            <span>Ekoturizm • Onikişubat</span>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="gallery-item" data-category="tarih" data-lightbox
+             data-src="assets/images/sutcu-imam.jpg"
+             data-title="Milli Mücadele Kahramanı Sütçü İmam (1871–1922)"
+             data-desc="31 Ekim 1919’da Maraş’ta işgale karşı ilk direniş kıvılcımını ateşleyen Sütçü İmam’ın tarihi portresi (Wikimedia Commons).">
+          <img src="assets/images/sutcu-imam.jpg" alt="Sütçü İmam Tarihi Fotoğrafı" loading="lazy" style="object-position: top;" />
+          <div class="gallery-item-overlay">
+            <h4>Sütçü İmam (1871–1922)</h4>
+            <span>12 Şubat İstiklal Arşivi</span>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="gallery-item" data-category="doga" data-lightbox
+             data-src="assets/images/dongel-cayi.jpg"
+             data-title="Döngel Çayı ve Kanyon Vadisi"
+             data-desc="Döngel Mağaraları’nın alt kademesinden doğarak vadi boyunca akan soğuk dağ çayı ve çınar dokusu (Wikimedia Commons).">
+          <img src="assets/images/dongel-cayi.jpg" alt="Döngel Çayı" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Döngel Çayı Vadisi</h4>
+            <span>Akarsu • Kuzeybatı Onikişubat</span>
+          </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="gallery-item" data-category="tarih" data-lightbox
+             data-src="assets/images/zeytun-1897-arsiv.png"
+             data-title="1897 Tarihi Arşiv: Süleymanlı (Zeytun) Genel Görünümü"
+             data-desc="Bugün Onikişubat ilçesine bağlı Süleymanlı Mahallesi olan tarihi Zeytun yerleşiminin 1897 yılına ait belgesel fotoğrafı (Wikimedia Commons).">
+          <img src="assets/images/zeytun-1897-arsiv.png" alt="1897 Zeytun Süleymanlı Arşiv Fotoğrafı" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Süleymanlı (Zeytun) — 1897 Arşivi</h4>
+            <span>Osmanlı Dönemi Tarihi Belge</span>
+          </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="gallery-item" data-category="kent" data-lightbox
+             data-src="assets/images/suleymanli-vadisi.jpg"
+             data-title="Günümüzde Süleymanlı Mahallesi ve Dağ Vadisi"
+             data-desc="Onikişubat’ın kuzeyindeki yüksek dağ vadisinde kurulu Süleymanlı yerleşiminin çağdaş görünümü (Wikimedia Commons).">
+          <img src="assets/images/suleymanli-vadisi.jpg" alt="Süleymanlı Mahallesi" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Süleymanlı Mahallesi Vadisi</h4>
+            <span>Kırsal &amp; Tarihi Yerleşim</span>
+          </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="gallery-item" data-category="doga" data-lightbox
+             data-src="assets/images/menzelet-golu.jpg"
+             data-title="Yaz Mevsiminde Menzelet Baraj Gölü"
+             data-desc="Onikişubat sınırlarında Toros dağ kütleleriyle çevrili Menzelet Baraj Gölü’nün geniş su yüzeyi (Wikimedia Commons).">
+          <img src="assets/images/menzelet-golu.jpg" alt="Menzelet Baraj Gölü" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Menzelet Baraj Gölü</h4>
+            <span>Baraj Havzası • Onikişubat</span>
+          </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="gallery-item" data-category="kent" data-lightbox
+             data-src="assets/images/yaylaustu-onikisubat.jpg"
+             data-title="Yaylaüstü Mahallesi ve Kırsal Topoğrafya"
+             data-desc="Onikişubat’ın 141 mahallesinden biri olan Yaylaüstü’nde dağlık arazi ve geleneksel yayla yerleşimi (Wikimedia Commons).">
+          <img src="assets/images/yaylaustu-onikisubat.jpg" alt="Yaylaüstü Mahallesi Onikişubat" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Yaylaüstü Mahallesi</h4>
+            <span>Yayla Yerleşimi • Onikişubat</span>
+          </div>
+        </div>
+
+        <!-- 15 -->
+        <div class="gallery-item" data-category="tarih" data-lightbox
+             data-src="assets/images/arkeoloji-muzesi-hitit.jpg"
+             data-title="Kahramanmaraş Arkeoloji Müzesi Taş Eserler Salonu"
+             data-desc="Geç Hitit Gurgum Krallığı’na ait bazalt heykellerin, stellerin ve yazıtların sergilendiği salon (Wikimedia Commons).">
+          <img src="assets/images/arkeoloji-muzesi-hitit.jpg" alt="Kahramanmaraş Arkeoloji Müzesi" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Arkeoloji Müzesi Hitit Salonu</h4>
+            <span>Kültürel Miras • Merkez Aks</span>
+          </div>
+        </div>
+
+        <!-- 16 -->
+        <div class="gallery-item" data-category="doga" data-lightbox
+             data-src="assets/images/baskonus-zirve.jpg"
+             data-title="Başkonuş Dağı Zirve Kuşağı"
+             data-desc="Onikişubat’ın güneybatı-kuzeybatı yayla kuşağındaki Başkonuş Dağı zirvesi ve bulut denizi (Wikimedia Commons).">
+          <img src="assets/images/baskonus-zirve.jpg" alt="Başkonuş Dağı Zirvesi" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Başkonuş Dağı Zirvesi</h4>
+            <span>Yüksek Toroslar • ~1.800 m</span>
+          </div>
+        </div>
+
+        <!-- 17 -->
+        <div class="gallery-item" data-category="tarih" data-lightbox
+             data-src="assets/images/maras-kalesi.jpg"
+             data-title="Tarihi Kahramanmaraş Kalesi"
+             data-desc="Hitit, Roma, Bizans, Dulkadirli ve Osmanlı izleri taşıyan ve Milli Mücadele Bayrak Olayı’na sahne olan tarihi kale (Wikimedia Commons).">
+          <img src="assets/images/maras-kalesi.jpg" alt="Maraş Kalesi" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Tarihi Maraş Kalesi</h4>
+            <span>Savunma Mimarisi • Bayrak Olayı</span>
+          </div>
+        </div>
+
+        <!-- 18 -->
+        <div class="gallery-item" data-category="kent" data-lightbox
+             data-src="assets/images/maras-sehir-merkezi.jpg"
+             data-title="Ahır Dağı Eteklerinde Kahramanmaraş ve Onikişubat Kent Dokusu"
+             data-desc="Kentin doğu-batı gelişim koridorunu ve Ahır Dağı yamaçlarındaki yerleşim bütünlüğünü gösteren genel görünüm (Wikimedia Commons).">
+          <img src="assets/images/maras-sehir-merkezi.jpg" alt="Kahramanmaraş Şehir Merkezi Genel Görünüm" loading="lazy" />
+          <div class="gallery-item-overlay">
+            <h4>Genel Kent Panoraması</h4>
+            <span>Şehir Merkezi &amp; Batı Aksı</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Somut Olmayan Kültürel Miras Bölümü -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="eyebrow eyebrow-forest">Yaşayan Kültür</span>
+        <h2>Onikişubat ve Maraş’ın Somut Olmayan Kültürel Değerleri</h2>
+        <p>Fiziki coğrafya ile tarihsel birikimin yoğurduğu zanaat, gastronomi ve yayla gelenekleri.</p>
+      </div>
+
+      <div class="cards-grid-3">
+        <div class="data-panel">
+          <h3 style="margin-bottom: 0.6rem;">Ahır Dağı Keçi Sütü &amp; Dövme Dondurma</h3>
+          <p style="font-size: 0.92rem; color: var(--text-secondary);">
+            Onikişubat’ın yüksek yamaçlarındaki Ahır Dağı ve Başkonuş yaylalarında kekik, geven ve çiğdemle beslenen keçilerin sütü ile yabani orkide yumrularından elde edilen <strong>salep</strong>, coğrafi işaretli Maraş Dövme Dondurması’nın eşsiz kıvam ve aromasının temel kaynağıdır.
+          </p>
+        </div>
+
+        <div class="data-panel">
+          <h3 style="margin-bottom: 0.6rem;">Geleneksel El Sanatları: Sim Sırma &amp; Ceviz Oyma</h3>
+          <p style="font-size: 0.92rem; color: var(--text-secondary);">
+            Kuzey Onikişubat (Süleymanlı, Döngel, Ilıca, Tekir) vadilerinde yetişen kaliteli ceviz ağaçlarından üretilen el oyması çeyiz sandıkları ile Dulkadirli saray geleneğinden miras kalan <strong>Maraş İşi (Sim Sırma)</strong> işlemeciliği kuşaktan kuşağa yaşatılmaktadır.
+          </p>
+        </div>
+
+        <div class="data-panel">
+          <h3 style="margin-bottom: 0.6rem;">Yöresel Mutfak ve Tarhana Kültürü</h3>
+          <p style="font-size: 0.92rem; color: var(--text-secondary);">
+            Güneşte çığlar üzerinde kurutulan coğrafi işaretli <strong>Maraş Tarhanası (Firig ve Cips Tarhana)</strong>, eli böğründe (yan yana), ekşili aya sulusu, içli köfte ve cevizli sucuk (kome) ilçenin hem merkez hem de kırsal mahallelerinde yaşatılan zengin mutfak mirasıdır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal Penceresi -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Tam Ekran Fotoğraf Görüntüleyici">
+    <div class="lightbox-dialog">
+      <div class="lightbox-media">
+        <img src="" alt="" id="lightboxImg" />
+      </div>
+      <div class="lightbox-info">
+        <div style="max-width: 660px;">
+          <h4 id="lightboxTitle">Fotoğraf Başlığı</h4>
+          <p id="lightboxDesc">Fotoğraf açıklaması</p>
+        </div>
+        <div class="lightbox-controls">
+          <button class="lightbox-btn" id="lightboxPrev" type="button">← Önceki</button>
+          <button class="lightbox-btn" id="lightboxNext" type="button">Sonraki →</button>
+          <button class="lightbox-btn" id="lightboxClose" type="button">✕ Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Onikişubat Tarih &amp; Veri Portalı</h4>
+          <p style="font-size: 0.9rem; line-height: 1.7;">
+            Kahramanmaraş’ın merkez ilçesi Onikişubat’ın tarihsel birikimini, TÜİK istatistiklerini, coğrafi yapısını ve doğal-kültürel varlıklarını belgesel fotoğraflar eşliğinde sunan çok sayfalı bilgi rehberi.
+          </p>
+        </div>
+        <div>
+          <h4>Sayfalar</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarih.html">Tarihçe &amp; 12 Şubat Ruhu</a></li>
+            <li><a href="veriler.html">Demografik &amp; Coğrafi Veriler</a></li>
+            <li><a href="dogal-ve-tarihi-yerler.html">Doğal ve Tarihi Yerler</a></li>
+            <li><a href="galeri.html">Gerçek Fotoğraf Arşivi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Fotoğraf Lisans Bilgisi</h4>
+          <p style="font-size: 0.85rem; line-height: 1.65;">
+            Bu arşivdeki tüm fotoğraflar <strong>Wikimedia Commons</strong> açık kültür havuzundan (CC BY-SA / Kamu Malı lisansları kapsamında) yerel kullanıma uygun biçimde derlenmiştir.
+          </p>
+        </div>
+        <div>
+          <h4>Başlangıca Dön</h4>
+          <p style="font-size: 0.86rem; margin-bottom: 0.9rem;">
+            Portalın genel özetine ve ana gösterge paneline geri dönmek için:
+          </p>
+          <a href="index.html" class="btn btn-primary" style="padding: 0.6rem 1.1rem; font-size: 0.85rem;">Ana Sayfaya Dön →</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Onikişubat Tarih, Kültür ve Veri Portalı — Kahramanmaraş</span>
+        <span>HTML5 • CSS3 • Vanilla JavaScript ile hazırlanmıştır</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

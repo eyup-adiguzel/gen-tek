@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>GÖKTAŞI &amp; SİHA: Uzay Savunması</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-glow="balanced" data-layout="pc">
+    <div id="game-wrapper">
+        <!-- ÜST HUD (Dikey Mod & Mobil Uyumlu Kompakt Gösterge Paneli) -->
+        <header id="hud-top" class="hud-bar hud-hidden">
+            <div class="hud-row-main">
+                <div class="hud-left">
+                    <div class="stage-badge">
+                        <span class="hud-label">AŞAMA</span>
+                        <span id="hud-stage">1 - 1</span>
+                    </div>
+                    <div class="xp-container" title="Aktif SİHA Seviye İlerlemesi">
+                        <div class="xp-header">
+                            <span id="hud-level">UÇAK SV. 1</span>
+                            <span id="hud-xp-text">0/85</span>
+                        </div>
+                        <div class="xp-bar-track">
+                            <div id="hud-xp-fill" class="xp-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-right">
+                    <div class="currency-box" title="Toplanan Bütçe (Para)">
+                        <span class="coin-icon">◈</span>
+                        <span id="hud-coins">0</span>
+                    </div>
+                    <div class="score-box" title="Toplam Skor">
+                        <span class="enemy-mini-icon">◆</span>
+                        <span id="hud-score">000000</span>
+                    </div>
+                    <button id="btn-top-hangar" class="top-icon-btn" title="Hangar &amp; Modifikasyon (Tab)">
+                        ⚙<span id="hangar-badge" class="notify-dot hidden">!</span>
+                    </button>
+                    <button id="btn-top-pause" class="top-icon-btn" title="Oyunu Duraklat (P)">
+                        ||
+                    </button>
+                </div>
+            </div>
+
+            <!-- BOSS CAN BARI (Sadece Boss Dalgalarında İkinci Satır Olarak Açılır) -->
+            <div id="boss-hud" class="boss-hud hidden">
+                <div class="boss-title-row">
+                    <span class="boss-warning">⚠ BOSS</span>
+                    <span id="boss-name">GÖLGE KRUVAZÖRÜ</span>
+                </div>
+                <div class="boss-hp-track">
+                    <div id="boss-hp-fill" class="boss-hp-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DİKEY ANA OYUN SAHNESİ (CANVAS) -->
+        <div id="canvas-container">
+            <canvas id="game-canvas" width="540" height="860"></canvas>
+
+            <!-- HAFİF EKRAN GEÇİŞ ÇİZGİSİ -->
+            <div id="screen-wipe" class="screen-wipe"></div>
+
+            <!-- AKTİF GÜÇLENDİRME PİLLERİ (Üst-Sol Yüzer Gösterge) -->
+            <div id="powerup-indicators" class="powerup-indicators floating-pills"></div>
+
+            <!-- ALT KONTROL VE DURUM PANELİ (Mobil Sanal Joystick + Başparmak Tuşları + Durum Çubuğu) -->
+            <div id="hud-bottom" class="hud-bottom-bar hud-hidden">
+                <!-- Üst/PC Durum Satırı: Can İkonları + SİHA Adı + Kısayollar -->
+                <div class="status-strip">
+                    <div class="lives-panel">
+                        <div id="hud-lives-icons" class="lives-icons"></div>
+                        <span id="hud-ship-name" class="ship-tag">TB2 • SV.1</span>
+                    </div>
+                    <div class="strip-actions">
+                        <button id="btn-strip-autofire" class="hud-chip">OTO-ATEŞ: KAPALI</button>
+                        <button id="btn-pc-special" class="hud-chip pc-only-chip" title="Özel Yetenek (Q)">
+                            <span id="hud-pc-special-label">[Q] ÖZEL:</span>
+                            <strong id="hud-pc-special-state">HAZIR</strong>
+                        </button>
+                        <button id="btn-open-hangar" class="hud-chip highlight-chip">[TAB] HANGAR</button>
+                    </div>
+                </div>
+
+                <!-- MOBİL DOKUNMATİK KONTROL DOCK'U (Sol: Sanal Joystick, Sağ: [Q] Özel & ATEŞ) -->
+                <div id="mobile-dock" class="mobile-dock">
+                    <div id="joystick-zone" class="joystick-zone" aria-label="Hareket Joystick">
+                        <div id="joystick-base" class="joystick-base">
+                            <div id="joystick-knob" class="joystick-knob"></div>
+                        </div>
+                        <span class="dock-hint">SÜRÜKLE / YÖN</span>
+                    </div>
+
+                    <div class="touch-Drag-tip">
+                        <span>EKRANDA SÜRÜKLEYEREK DE</span>
+                        <span>UÇABİLİRSİNİZ</span>
+                    </div>
+
+                    <div class="mobile-action-btns">
+                        <button id="btn-touch-special" class="touch-circle-btn special-circle" aria-label="Özel Yetenek">
+                            <span id="hud-special-label" class="tc-top">[Q] ÖZEL</span>
+                            <strong id="hud-special-state" class="tc-sub">HAZIR</strong>
+                        </button>
+                        <button id="btn-touch-fire" class="touch-circle-btn fire-circle" aria-label="Ateş Et">
+                            <span class="tc-top">ATEŞ</span>
+                            <span class="tc-sub">BASILI TUT</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EKRAN İÇİ ANİMASYONLU BİLDİRİM BANNER (Dokunarak da Devam Edilebilir) -->
+            <div id="center-banner" class="center-banner">
+                <div id="banner-subtitle" class="banner-sub">SEKTÖR TEMİZLENDİ</div>
+                <div id="banner-title" class="banner-main">AŞAMA 1 - DALGA 1</div>
+            </div>
+
+            <!-- ANA MENÜ EKRANI (Dikey & Mobil Tam Uyumlu) -->
+            <section id="menu-screen" class="overlay-screen is-visible">
+                <div class="menu-card modal-surface">
+                    <div class="retro-tag">OTOMATİK EKRAN • PC &amp; MOBİL SÜRÜM</div>
+                    <h1 class="game-title">GÖKTAŞI &amp; SİHA</h1>
+                    <p class="game-subtitle">BAYRAKTAR UZAY SAVUNMA FİLOSU</p>
+
+                    <div id="menu-ship-preview" class="menu-preview-box">
+                        <canvas id="preview-canvas" width="168" height="98"></canvas>
+                        <div id="preview-ship-label" class="preview-label">AKTİF SİHA: BAYRAKTAR TB2 (UÇAK SV. 1)</div>
+                        <div id="preview-special-label" class="preview-special">[Q] ÖZEL: MAM-L NOKTA ATIŞI</div>
+                    </div>
+
+                    <div class="menu-buttons">
+                        <button id="btn-start-game" class="retro-btn primary-btn">▶ GÖREVE BAŞLA</button>
+                        <button id="btn-menu-hangar" class="retro-btn">⚙ HANGAR &amp; FİLO (TAB)</button>
+                    </div>
+
+                    <div class="settings-panel">
+                        <div class="setting-row">
+                            <span>Neon Işık (Göz Konforu):</span>
+                            <div class="segmented-group" id="glow-selector">
+                                <button data-glow-val="off" class="seg-btn">Kapalı</button>
+                                <button data-glow-val="low" class="seg-btn">Düşük</button>
+                                <button data-glow-val="balanced" class="seg-btn active">Dengeli</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <span>Ekran &amp; Arayüz Modu:</span>
+                            <div class="segmented-group" id="layout-selector">
+                                <button data-layout-val="auto" class="seg-btn active">Otomatik</button>
+                                <button data-layout-val="mobile" class="seg-btn">Mobil Dikey</button>
+                                <button data-layout-val="pc" class="seg-btn">PC Geniş</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <span>PC Kontrolü:</span>
+                            <div class="segmented-group" id="control-selector">
+                                <button data-ctrl-val="wasd" class="seg-btn active">WASD</button>
+                                <button data-ctrl-val="hybrid" class="seg-btn">WASD + Mouse</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <span>Ses Efektleri (8-Bit):</span>
+                            <div class="segmented-group" id="sound-selector">
+                                <button data-snd-val="on" class="seg-btn active">Açık</button>
+                                <button data-snd-val="off" class="seg-btn">Sessiz</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls-legend">
+                        <span><strong>MOBİL:</strong> Parmağınla Sürükle veya Joystick + Ateş</span>
+                        <span><strong>PC:</strong> <kbd>WASD</kbd> Yön • <kbd>SPACE</kbd> Ateş • <kbd>Q</kbd> Özel • <kbd>TAB</kbd> Hangar</span>
+                    </div>
+
+                    <div class="save-actions">
+                        <span id="menu-save-summary">Aktif Uçak Sv. 1 | 0 ◈</span>
+                        <button id="btn-reset-save" class="text-link-btn">İlerlemeyi Sıfırla</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HANGAR & GÜÇLENDİRME MAĞAZASI (Dikey Mod Tek Sütun Akıcı Kartlar) -->
+            <section id="hangar-screen" class="overlay-screen">
+                <div class="hangar-modal modal-surface">
+                    <div class="hangar-header">
+                        <div class="hangar-title-block">
+                            <h2>SİHA HANGARI &amp; TEKNOLOJİ</h2>
+                            <p id="hangar-subhint" class="hangar-hint">Her SİHA bağımsız seviye atlar ve kendine özgü özel yeteneğe sahiptir.</p>
+                        </div>
+                        <div class="hangar-stats">
+                            <div class="stat-pill" title="Seçili SİHA Seviyesi">SV: <strong id="hangar-level">1</strong></div>
+                            <div class="stat-pill coin-pill"><strong id="hangar-coins">0</strong> ◈</div>
+                        </div>
+                    </div>
+
+                    <div class="hangar-tabs">
+                        <button class="h-tab active" data-tab="upgrades">⚡ MODİFİKASYON</button>
+                        <button class="h-tab" data-tab="fleet">✈ SİHA FİLOSU</button>
+                    </div>
+
+                    <!-- ANİMASYONLU KAYDIRMA ALANI + ÖZEL DİKEY İNDİRME ÇUBUĞU -->
+                    <div class="hangar-scroll-shell">
+                        <div id="hangar-scroll-viewport" class="hangar-content">
+                            <div id="tab-upgrades" class="tab-pane">
+                                <div id="active-ship-banner" class="active-ship-banner"></div>
+                                <div id="upgrades-grid" class="cards-grid"></div>
+                            </div>
+
+                            <div id="tab-fleet" class="tab-pane hidden">
+                                <div id="fleet-grid" class="cards-grid fleet-grid"></div>
+                            </div>
+                        </div>
+
+                        <div id="custom-scrollbar" class="scroll-rail" title="Kaydırma Göstergesi">
+                            <span id="scroll-arrow-up" class="scroll-arrow up">▶</span>
+                            <div id="scroll-track" class="scroll-track">
+                                <div id="scroll-thumb" class="scroll-thumb"></div>
+                            </div>
+                            <span id="scroll-arrow-down" class="scroll-arrow down">▶</span>
+                        </div>
+                    </div>
+
+                    <div class="hangar-footer">
+                        <button id="btn-toggle-autofire" class="retro-btn footer-btn">OTO-ATEŞ: KAPALI</button>
+                        <button id="btn-cycle-glow" class="retro-btn footer-btn">IŞIK: DENGELİ</button>
+                        <button id="btn-hangar-menu" class="retro-btn footer-btn">ANA MENÜ</button>
+                        <button id="btn-close-hangar" class="retro-btn primary-btn footer-btn">▶ SAVAŞA DÖN</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OYUN BİTTİ / GÖREV RAPORU EKRANI -->
+            <section id="gameover-screen" class="overlay-screen">
+                <div class="menu-card compact-card modal-surface">
+                    <div class="retro-tag">GÖREV SONA ERDİ</div>
+                    <h2 id="gameover-title" class="game-title small-title">FİLO ÜSSE DÖNDÜ</h2>
+                    <p class="gameover-note">Kazandığınız bütçe (◈), uçak seviyeleri ve modifikasyonlar korundu!</p>
+
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <span>Ulaşılan Aşama</span>
+                            <strong id="go-stage">1 - 1</strong>
+                        </div>
+                        <div class="report-item">
+                            <span>Toplam Skor</span>
+                            <strong id="go-score">0</strong>
+                        </div>
+                        <div class="report-item">
+                            <span>Toplanan Bütçe</span>
+                            <strong id="go-coins">+0 ◈</strong>
+                        </div>
+                        <div class="report-item">
+                            <span>Aktif SİHA</span>
+                            <strong id="go-level">Sv. 1</strong>
+                        </div>
+                    </div>
+
+                    <div class="menu-buttons">
+                        <button id="btn-restart-stage" class="retro-btn primary-btn">↻ AŞAMAYI TEKRAR DENE</button>
+                        <button id="btn-go-hangar" class="retro-btn">⚙ HANGARDA GÜÇLENDİR</button>
+                        <button id="btn-restart-beginning" class="retro-btn">AŞAMA 1'DEN BAŞLA</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/sprites.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/waves.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

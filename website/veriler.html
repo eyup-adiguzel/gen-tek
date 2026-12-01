@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demografik, Coğrafi ve Ekonomik Veriler | Onikişubat Atlası</title>
+  <meta name="description" content="Onikişubat ilçesinin TÜİK ADNKS nüfus grafiği (2013-2025), kadın-erkek oranı, 2.429 km² yüzölçümü, rakım kesiti, ekonomik göstergeleri ve 141 mahalle verisi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Üst Bilgi Şeridi -->
+  <div class="top-ribbon">
+    <div class="container">
+      <div class="top-ribbon-meta">
+        <span class="top-ribbon-badge">★ TÜİK ADNKS &amp; Mülki İdare Verileri</span>
+        <span>Nüfus Yoğunluğu: ~184 Kişi / km² • Türkiye İlçe Sıralaması: 37.</span>
+      </div>
+      <div class="top-ribbon-meta">
+        <span>Alan: 2.429 km²</span>
+        <span>•</span>
+        <span>Mahalle Sayısı: 141</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ana Navigasyon -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-emblem">12Ş</div>
+        <div class="brand-text">
+          <span class="brand-title">Onikişubat Atlası</span>
+          <span class="brand-subtitle">Tarih • Coğrafya • Kent Verileri</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+        ☰ Menü
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="tarih.html">Tarihçe</a></li>
+        <li><a href="veriler.html" class="active">Veriler &amp; İstatistikler</a></li>
+        <li><a href="dogal-ve-tarihi-yerler.html">Doğal &amp; Tarihi Yerler</a></li>
+        <li><a href="galeri.html">Fotoğraf Arşivi</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Alt Sayfa Başlık Alanı -->
+  <section class="page-hero">
+    <img src="assets/images/onikisubat-yamactepe.jpg" alt="Onikişubat Yamaçtepe Kentsel Yerleşimi" class="page-hero-bg" />
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Sayfa Yolu">
+        <a href="index.html">Ana Sayfa</a>
+        <span>/</span>
+        <span>Demografik, Coğrafi ve Ekonomik Veriler</span>
+      </nav>
+      <h1>Sayılarla Onikişubat: Demografi, Coğrafya ve Ekonomi</h1>
+      <p>
+        TÜİK Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS) verileri ışığında ilçenin 2013’ten günümüze nüfus seyri, cinsiyet dengesi, topoğrafik rakım profili ve 141 mahallenin yapısal dağılımı.
+      </p>
+    </div>
+  </section>
+
+  <!-- Özet Göstergeler -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-label">Güncel İlçe Nüfusu</div>
+          <div class="stat-value" data-count="447591">447.591</div>
+          <div class="stat-note">Kahramanmaraş toplam nüfusunun yaklaşık %39’u</div>
+        </article>
+        <article class="stat-card river">
+          <div class="stat-label">Nüfus Yoğunluğu</div>
+          <div class="stat-value" data-count="184" data-suffix=" /km²">184 /km²</div>
+          <div class="stat-note">2.429 km² yüzölçümü üzerinde dengeli dağılım</div>
+        </article>
+        <article class="stat-card forest">
+          <div class="stat-label">Rakım Aralığı</div>
+          <div class="stat-value">460–2.301 m</div>
+          <div class="stat-note">Merkez rakım: 568 m • Zirve: Ahır Dağı (2.301 m)</div>
+        </article>
+        <article class="stat-card gold">
+          <div class="stat-label">Zirve Nüfus Yılı (2022)</div>
+          <div class="stat-value" data-count="453730">453.730</div>
+          <div class="stat-note">2023 sonrası hızlı toparlanma ile 447 bin bandı aşıldı</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ana Veri Panelleri (Nüfus Grafiği & Demografik Dağılım) -->
+  <section class="section" style="padding-top: 0.5rem;">
+    <div class="container">
+      <div class="dashboard-grid">
+        <!-- Sol Panel: Etkileşimli Yıllara Göre Nüfus Çubuk Grafiği -->
+        <div class="data-panel">
+          <div class="data-panel-header">
+            <div>
+              <h3>Yıllara Göre Onikişubat Nüfus Değişimi (2013–2025)</h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                Sütunların üzerine gelerek veya tıklayarak ilgili yılın demografik analizini okuyabilirsiniz.
+              </p>
+            </div>
+            <span class="data-source-tag">Kaynak: TÜİK ADNKS</span>
+          </div>
+
+          <div class="bar-chart-wrap">
+            <div class="bar-chart" id="popBarChart" aria-label="Yıllara Göre Nüfus Grafiği">
+              <!-- JS tarafından dinamik olarak oluşturulur -->
+            </div>
+            <div class="chart-tooltip-box" id="popChartDetail">
+              <div><strong>2025* Yılı Resmi Nüfusu: 447.591 Kişi</strong> — Yeniden yapılanma ve geri dönüşlerle 447.591 kişiye ulaştı (%50,11 erkek, %49,89 kadın).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ Panel: Cinsiyet ve Yapısal Oranlar -->
+        <div class="data-panel">
+          <div class="data-panel-header">
+            <div>
+              <h3>Demografik Yapı ve Oranlar</h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                Cinsiyet dengesi, kentsel yoğunlaşma ve il içindeki ağırlık.
+              </p>
+            </div>
+            <span class="data-source-tag">ADNKS Dağılımı</span>
+          </div>
+
+          <div class="gender-bars">
+            <div class="progress-row">
+              <div class="progress-meta">
+                <span>Erkek Nüfus (224.307 Kişi)</span>
+                <span style="color: var(--accent-river);">%50,11</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 50.11%; background: var(--accent-river);"></div>
+              </div>
+            </div>
+
+            <div class="progress-row">
+              <div class="progress-meta">
+                <span>Kadın Nüfus (223.284 Kişi)</span>
+                <span style="color: var(--accent-crimson);">%49,89</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 49.89%; background: var(--accent-crimson);"></div>
+              </div>
+            </div>
+
+            <div class="progress-row" style="margin-top: 0.5rem;">
+              <div class="progress-meta">
+                <span>Kahramanmaraş İl Nüfusu İçindeki Payı</span>
+                <span style="color: var(--accent-forest);">~%39,0</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 39%; background: var(--accent-forest);"></div>
+              </div>
+            </div>
+
+            <div class="progress-row">
+              <div class="progress-meta">
+                <span>Merkez Mahallelerde Yaşayan Nüfus Oranı</span>
+                <span style="color: var(--accent-gold);">~%83,5</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 83.5%; background: var(--accent-gold);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px; font-size: 0.86rem; color: var(--text-secondary);">
+            <strong>Demografik Not:</strong> 2013 yılında 357.870 olan ilçe nüfusu 12 yılda yaklaşık <strong>+89.721 kişi (%25,07)</strong> artış göstermiştir. Genç ve üniversite öğrencisi nüfus oranı Türkiye ortalamasının üzerindedir.
+          </div>
+        </div>
+      </div>
+
+      <!-- Topoğrafik Rakım Kesiti -->
+      <div class="data-panel" style="margin-bottom: 2rem;">
+        <div class="data-panel-header">
+          <div>
+            <h3>Topoğrafik Kesit: Nehir Vadilerinden Toros Zirvelerine Rakım Profili</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;">
+              Onikişubat ilçesi 1.800 metreyi aşan yükselti farkı sayesinde aynı gün içinde hem Akdeniz hem de yayla ikliminin yaşanabildiği nadir bir coğrafyadır.
+            </p>
+          </div>
+          <span class="data-source-tag">Fiziki Coğrafya</span>
+        </div>
+
+        <div class="elevation-profile">
+          <div class="elev-step">
+            <span class="elev-meter">~465 m</span>
+            <span class="elev-name">Sır &amp; Kılavuzlu Havzası</span>
+            <span class="elev-desc">Güneybatı Ceyhan Nehri koridoru, ılıman Akdeniz mikroiklimi, zeytin ve narenciye geçiş kuşağı.</span>
+          </div>
+          <div class="elev-step">
+            <span class="elev-meter">568 m</span>
+            <span class="elev-name">Onikişubat İlçe Merkezi</span>
+            <span class="elev-desc">Binevler, Haydarbey, Yirmiikigün, Üngüt ve Avşar Kampüsü kentsel yerleşim kuşağı.</span>
+          </div>
+          <div class="elev-step">
+            <span class="elev-meter">~850 m</span>
+            <span class="elev-name">Döngel &amp; Fırnız Vadileri</span>
+            <span class="elev-desc">Kuzeybatı kanyonları, karstik kaynak suları, mağaralar ve alabalık üretim havzaları.</span>
+          </div>
+          <div class="elev-step">
+            <span class="elev-meter">1.050–1.350 m</span>
+            <span class="elev-name">Ilıca, Süleymanlı &amp; Başkonuş</span>
+            <span class="elev-desc">Termal kaplıca merkezi, tarihi dağ yerleşimleri ve zengin sedir-göknar yayla ormanları.</span>
+          </div>
+          <div class="elev-step">
+            <span class="elev-meter">2.301 m</span>
+            <span class="elev-name">Ahır Dağı Zirve Kuşağı</span>
+            <span class="elev-desc">Kuzey sınırı taçlandıran yüksek alpin çayırlar, endemik geven ve ters lale florası.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ekonomi, Tarım, Eğitim ve İklim Kartları -->
+      <div class="cards-grid-2" style="margin-bottom: 2.5rem;">
+        <div class="data-panel">
+          <span class="eyebrow eyebrow-crimson">Ekonomi ve Üretim</span>
+          <h3 style="margin-bottom: 0.75rem;">Sanayi, Tarım ve Ticaret Verileri</h3>
+          <p style="font-size: 0.93rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Onikişubat ekonomisi; Kahramanmaraş’ı Türkiye’nin tekstil ve metal mutfak eşyası başkentlerinden biri yapan üretim gücü ile yüksek katma değerli tarıma dayanır:
+          </p>
+          <ul class="feature-list" style="margin-top: 0.5rem;">
+            <li>
+              <span class="feature-dot">S</span>
+              <div><strong>Sanayi Kümelenmesi:</strong> İplik, dokuma, boya-terbiye tekstil tesisleri, paslanmaz çelik ve alüminyum mutfak gereçleri (bakır-krom mirasının modern devamı), gıda ve dondurma endüstrisi.</div>
+            </li>
+            <li>
+              <span class="feature-dot">T</span>
+              <div><strong>Bitkisel ve Hayvansal Üretim:</strong> Ceviz (özellikle kuzey mahalleler), zeytin, kırmızı biber, mısır, buğday, nar, Trabzon hurması; ayrıca baraj göllerinde kültür balıkçılığı (alabalık) ve keçi sütü üretimi.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="data-panel">
+          <span class="eyebrow eyebrow-forest">Eğitim, İklim ve Kırsal Doku</span>
+          <h3 style="margin-bottom: 0.75rem;">Eğitim Altyapısı ve İklimsel Göstergeler</h3>
+          <figure class="photo-frame" style="margin-bottom: 1rem; box-shadow: none;">
+            <img src="assets/images/yaylaustu-onikisubat.jpg" alt="Yaylaüstü Mahallesi, Onikişubat kırsalı ve Toroslar" style="height: 195px;" />
+            <figcaption class="photo-caption">
+              <span><strong>Yaylaüstü Mahallesi</strong> — Onikişubat’ın yüksek rakımlı kırsal yerleşim dokusu</span>
+              <span>Wikimedia Commons</span>
+            </figcaption>
+          </figure>
+          <p style="font-size: 0.91rem; color: var(--text-secondary);">
+            <strong>Eğitim:</strong> Kahramanmaraş Sütçü İmam Üniversitesi’nin ana yerleşkesi olan <em>Avşar Kampüsü</em>, Tıp Fakültesi Hastanesi ve fen-mühendislik birimleri Onikişubat sınırları içindedir.<br />
+            <strong>İklim:</strong> Yıllık ortalama sıcaklık merkezde <strong>16,8 °C</strong>, yıllık ortalama yağış ise <strong>710–730 mm</strong> dolayındadır; yazlar sıcak ve kurak, kışlar merkezde ılık-yağışlı, 1.200 m üzerinde karlı geçer.
+          </p>
+        </div>
+      </div>
+
+      <!-- Aranabilir Mahalle ve Bölge Veri Tablosu -->
+      <div class="data-panel">
+        <div class="data-panel-header">
+          <div>
+            <h3>Karakteristik Mahalleler ve Coğrafi Kuşaklar Tablosu</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;" id="mahalleCountLabel">
+              Toplam 141 mahalle içinden seçilmiş karakteristik merkez, yayla ve baraj havzası yerleşimleri
+            </p>
+          </div>
+          <span class="data-source-tag">Toplam: 141 Mahalle</span>
+        </div>
+
+        <div class="table-controls">
+          <input
+            type="search"
+            id="mahalleSearch"
+            class="search-input"
+            placeholder="Mahalle adı veya özellik ara (ör. Haydarbey, Ilıca, Döngel, Üniversite)..."
+            aria-label="Mahalle Ara"
+          />
+
+          <select id="mahalleZoneFilter" class="search-input" style="min-width: 210px;" aria-label="Bölge Tipi Filtrele">
+            <option value="all">Tüm Coğrafi Kuşaklar</option>
+            <option value="merkez">Merkez Kentsel Kuşak</option>
+            <option value="yayla">Yayla &amp; Kuzey Dağ Kuşağı</option>
+            <option value="havza">Baraj &amp; Nehir Havzası</option>
+            <option value="tarihi">Tarihi &amp; Termal Odak</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mahalle / Bölge Adı</th>
+                <th>Coğrafi Kuşak</th>
+                <th>Yaklaşık Rakım</th>
+                <th>Öne Çıkan Demografik ve Fonksiyonel Özellik</th>
+              </tr>
+            </thead>
+            <tbody id="mahalleTableBody">
+              <tr data-zone="merkez">
+                <td><strong>Haydarbey Mahallesi</strong></td>
+                <td><span class="badge-zone badge-merkez">Merkez Kentsel</span></td>
+                <td>~620 m</td>
+                <td>İlçenin en yüksek nüfuslu modern konut, bulvar ve sosyal yaşam merkezlerinden biri.</td>
+              </tr>
+              <tr data-zone="merkez">
+                <td><strong>Yirmiikigün Mahallesi</strong></td>
+                <td><span class="badge-zone badge-merkez">Merkez Kentsel</span></td>
+                <td>~595 m</td>
+                <td>Adını 22 gün 22 gece süren Maraş savunmasından alan yoğun nüfuslu merkez mahalle.</td>
+              </tr>
+              <tr data-zone="merkez">
+                <td><strong>Tekerek &amp; Binevler Aksı</strong></td>
+                <td><span class="badge-zone badge-merkez">Merkez Kentsel</span></td>
+                <td>~575 m</td>
+                <td>Ticaret, eğitim kurumları, gastronomi ve kentsel ulaşım omurgasının kesişim alanı.</td>
+              </tr>
+              <tr data-zone="merkez">
+                <td><strong>Yamaçtepe &amp; Yunus Emre</strong></td>
+                <td><span class="badge-zone badge-merkez">Merkez Kentsel</span></td>
+                <td>~650 m</td>
+                <td>Ahır Dağı eteklerinde sağlam zeminli kentsel gelişim ve panoramik yerleşim kuşağı.</td>
+              </tr>
+              <tr data-zone="merkez">
+                <td><strong>Avşar Mahallesi</strong></td>
+                <td><span class="badge-zone badge-merkez">Merkez Kentsel</span></td>
+                <td>~515 m</td>
+                <td>KSÜ Avşar Kampüsü, üniversite hastanesi ve EXPO 2023 rekreasyon komşuluğu ile eğitim üssü.</td>
+              </tr>
+              <tr data-zone="merkez">
+                <td><strong>Cumhuriyet &amp; Üngüt</strong></td>
+                <td><span class="badge-zone badge-merkez">Merkez Kentsel</span></td>
+                <td>~555 m</td>
+                <td>Batı gelişim aksında kamu kurumları, adliye ve yeni konut projelerinin yoğunlaştığı bölge.</td>
+              </tr>
+              <tr data-zone="tarihi">
+                <td><strong>Ilıca Mahallesi</strong></td>
+                <td><span class="badge-zone badge-tarihi">Tarihi &amp; Termal</span></td>
+                <td>~1.050 m</td>
+                <td>Şifalı jeotermal kaynakları, kaplıca tesisleri ve yaz aylarında katlanan sağlık turizmi nüfusu.</td>
+              </tr>
+              <tr data-zone="tarihi">
+                <td><strong>Süleymanlı Mahallesi</strong></td>
+                <td><span class="badge-zone badge-tarihi">Tarihi &amp; Termal</span></td>
+                <td>~1.090 m</td>
+                <td>Tarihi Zeytun vadisi, kışla kalıntıları, taş köprüleri ve ceviz bahçeleriyle ünlü eski bucak merkezi.</td>
+              </tr>
+              <tr data-zone="tarihi">
+                <td><strong>Döngel Mahallesi</strong></td>
+                <td><span class="badge-zone badge-tarihi">Tarihi &amp; Termal</span></td>
+                <td>~840 m</td>
+                <td>Paleolitik Direkli Mağarası, üç katlı Döngel Mağaraları, şelale ve çınar vadisi.</td>
+              </tr>
+              <tr data-zone="yayla">
+                <td><strong>Yaylaüstü &amp; Başkonuş Çevresi</strong></td>
+                <td><span class="badge-zone badge-yayla">Yayla &amp; Kuzey Dağ</span></td>
+                <td>~1.320 m</td>
+                <td>Sedir ve göknar ormanları, alageyik yaşam alanı, ekoturizm ve yaylacılık kültürü.</td>
+              </tr>
+              <tr data-zone="yayla">
+                <td><strong>Tekir &amp; Fırnız Vadisi</strong></td>
+                <td><span class="badge-zone badge-yayla">Yayla &amp; Kuzey Dağ</span></td>
+                <td>~980 m</td>
+                <td>Kahramanmaraş–Göksun karayolu aksında soğuk su kaynakları, sedir ormanları ve mesire alanı.</td>
+              </tr>
+              <tr data-zone="havza">
+                <td><strong>Kılavuzlu &amp; Hasancıklı</strong></td>
+                <td><span class="badge-zone badge-havza">Baraj &amp; Nehir Havzası</span></td>
+                <td>~490 m</td>
+                <td>Kılavuzlu Baraj Gölü kıyısı, Tarihi Ceyhan Taş Köprüsü ve su kıyısı rekreasyon kuşağı.</td>
+              </tr>
+              <tr data-zone="havza">
+                <td><strong>Bulutoğlu &amp; Menzelet Kıyısı</strong></td>
+                <td><span class="badge-zone badge-havza">Baraj &amp; Nehir Havzası</span></td>
+                <td>~540 m</td>
+                <td>Menzelet Barajı kanyonu, Ali Kayası Cam Teras güzergâhı ve su ürünleri yetiştiriciliği.</td>
+              </tr>
+              <tr data-zone="havza">
+                <td><strong>Önsen &amp; Kurtlar Aksı</strong></td>
+                <td><span class="badge-zone badge-havza">Baraj &amp; Nehir Havzası</span></td>
+                <td>~530 m</td>
+                <td>Güneybatı Sır Barajı komşuluğu ve yeni uydu kent / dirençli konut gelişim bölgesi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Onikişubat Tarih &amp; Veri Portalı</h4>
+          <p style="font-size: 0.9rem; line-height: 1.7;">
+            Kahramanmaraş’ın merkez ilçesi Onikişubat’ın tarihsel birikimini, TÜİK istatistiklerini, coğrafi yapısını ve doğal-kültürel varlıklarını belgesel fotoğraflar eşliğinde sunan çok sayfalı bilgi rehberi.
+          </p>
+        </div>
+        <div>
+          <h4>Sayfalar</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarih.html">Tarihçe &amp; 12 Şubat Ruhu</a></li>
+            <li><a href="veriler.html">Demografik &amp; Coğrafi Veriler</a></li>
+            <li><a href="dogal-ve-tarihi-yerler.html">Doğal ve Tarihi Yerler</a></li>
+            <li><a href="galeri.html">Gerçek Fotoğraf Arşivi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Temel İstatistikler</h4>
+          <ul class="footer-links">
+            <li><span>Nüfus: 447.591 Kişi</span></li>
+            <li><span>Yüzölçümü: 2.429 km²</span></li>
+            <li><span>Mahalle: 141 Birim</span></li>
+            <li><span>Merkez Rakım: 568 m</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sonraki Adım</h4>
+          <p style="font-size: 0.86rem; margin-bottom: 0.9rem;">
+            Bu coğrafyada yer alan mağaraları, yaylaları, baraj kanyonlarını ve tarihi yapıları keşfedin:
+          </p>
+          <a href="dogal-ve-tarihi-yerler.html" class="btn btn-primary" style="padding: 0.6rem 1.1rem; font-size: 0.85rem;">Mekan Rehberine Geç →</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Onikişubat Tarih, Kültür ve Veri Portalı — Kahramanmaraş</span>
+        <span>HTML5 • CSS3 • Vanilla JavaScript ile hazırlanmıştır</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

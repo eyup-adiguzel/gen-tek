@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÇalışKazan — Açık Artırmalı İş, Part-Time, Freelance &amp; Boş Zaman Pazaryeri</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/store.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <!-- Top Sticky Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand" id="brandHomeBtn" aria-label="ÇalışKazan Ana Sayfa">
+                <span class="brand-mark">ÇK</span>
+                <span class="brand-text">
+                    <span class="brand-name">Çalış<strong>Kazan</strong></span>
+                    <span class="brand-sub">Açık Artırmalı İş &amp; Ek Gelir</span>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="Ana Menü">
+                <button type="button" class="nav-tab is-active" data-nav="all">Keşfet</button>
+                <button type="button" class="nav-tab" data-nav="auction">
+                    Açık Artırmalar
+                    <span class="nav-pill" id="navAuctionCount">0</span>
+                </button>
+                <button type="button" class="nav-tab" data-nav="service">
+                    Hizmet Verenler
+                    <span class="nav-pill" id="navServiceCount">0</span>
+                </button>
+                <button type="button" class="nav-tab" data-nav="dashboard">
+                    Panelim
+                    <span class="nav-pill" id="navDashboardCount">0</span>
+                </button>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="btn btn-primary" id="openCreateModalBtn">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>İlan Ver</span>
+                </button>
+                <button type="button" class="user-chip" id="openProfileModalBtn" title="Profil &amp; Demo Ayarları">
+                    <span class="user-avatar" id="headerUserAvatar">AY</span>
+                    <span class="user-chip-info">
+                        <span class="user-chip-name" id="headerUserName">Ahmet Yılmaz</span>
+                        <span class="user-chip-meta" id="headerUserCity">İstanbul</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="appMain">
+        <!-- Hero Section -->
+        <section class="hero-section" id="heroSection">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        <span class="pulse-dot"></span>
+                        <span>Ters Açık Artırma ile En Uygun Teklifi Seç • Boş Zamanını Kazanca Çevir</span>
+                    </div>
+                    <h1 class="hero-title">
+                        İşini açık artırmaya çıkar, <span class="text-highlight">en uygun teklifi seç</span> veya boş zamanında hemen kazan.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Halı saha kalecisinden evden eve taşımacılığa, hamallıktan part-time ve freelance işlere kadar her ihtiyacın tek platformda.
+                    </p>
+
+                    <form class="hero-search-form" id="heroSearchForm">
+                        <div class="search-input-wrap">
+                            <span class="search-icon" aria-hidden="true">
+                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </span>
+                            <input
+                                type="search"
+                                id="heroSearchInput"
+                                placeholder="İş, kategori veya etiket ara (ör: kaleci, hamal, evden eve, logo)..."
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div class="search-divider"></div>
+                        <select id="heroCitySelect" aria-label="Şehir Seçin">
+                            <option value="all">Tüm Şehirler</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-search">İlanları Ara</button>
+                    </form>
+
+                    <div class="quick-tags" aria-label="Hızlı Aramalar">
+                        <span class="quick-tags-label">Popüler:</span>
+                        <button type="button" class="quick-tag" data-quick-query="kaleci">Halı Saha Kaleci</button>
+                        <button type="button" class="quick-tag" data-quick-query="evden eve">Evden Eve Taşıma</button>
+                        <button type="button" class="quick-tag" data-quick-query="hamal">Hamallık</button>
+                        <button type="button" class="quick-tag" data-quick-query="part-time">Part-Time</button>
+                        <button type="button" class="quick-tag" data-quick-query="logo">Freelance</button>
+                    </div>
+                </div>
+
+                <div class="hero-stats-grid" id="heroStatsGrid">
+                    <!-- Dynamically rendered KPI strip -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Strip -->
+        <section class="category-strip-section" id="categoryStripSection">
+            <div class="container">
+                <div class="category-strip" id="categoryStrip">
+                    <!-- Dynamically rendered category pills -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace View (All / Auctions / Services) -->
+        <section class="marketplace-section" id="marketplaceSection">
+            <div class="container marketplace-layout">
+                <!-- Left Filter Sidebar -->
+                <aside class="filter-sidebar" id="filterSidebar" aria-label="İlan Filtreleri">
+                    <div class="sidebar-header">
+                        <h2>Filtreler</h2>
+                        <button type="button" class="btn-link" id="resetFiltersBtn">Temizle</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">İlan Türü</span>
+                        <div class="segmented-control" id="sidebarTypePills">
+                            <button type="button" class="seg-btn is-active" data-type="all">Tümü</button>
+                            <button type="button" class="seg-btn" data-type="auction">Açık Artırma</button>
+                            <button type="button" class="seg-btn" data-type="service">Hizmet</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label" for="filterCategorySelect">Kategori</label>
+                        <select id="filterCategorySelect" class="form-control">
+                            <option value="all">Tüm Kategoriler</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label" for="filterCitySelect">Şehir</label>
+                        <select id="filterCitySelect" class="form-control">
+                            <option value="all">Tüm Şehirler</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">Bütçe / Ücret Aralığı (₺)</span>
+                        <div class="price-range-row">
+                            <input type="number" id="filterMinPrice" class="form-control" placeholder="Min ₺" min="0">
+                            <span class="range-dash">—</span>
+                            <input type="number" id="filterMaxPrice" class="form-control" placeholder="Max ₺" min="0">
+                        </div>
+                    </div>
+
+                    <div class="filter-group filter-checks">
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="filterUrgentOnly">
+                            <span>Sadece Acil İlanlar</span>
+                        </label>
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="filterOpenOnly">
+                            <span>Sadece Teklife Açık Olanlar</span>
+                        </label>
+                    </div>
+
+                    <div class="how-it-works-card">
+                        <h3>Nasıl Çalışır?</h3>
+                        <ol>
+                            <li><strong>İlanı Aç:</strong> Tavan bütçeni ve süreni belirle.</li>
+                            <li><strong>Teklifler Gelsin:</strong> Çalışmak isteyenler daha uygun fiyatla yarışsın.</li>
+                            <li><strong>Kazananı Seç:</strong> Fiyat, puan ve süreye göre en uygun kişiyi onayla.</li>
+                        </ol>
+                    </div>
+                </aside>
+
+                <!-- Main Grid Area -->
+                <div class="listings-column">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <button type="button" class="btn btn-outline btn-sm mobile-filter-btn" id="mobileFilterToggleBtn">
+                                Filtreler
+                            </button>
+                            <div class="results-summary">
+                                <strong id="resultsCount">0</strong> ilan listeleniyor
+                                <span class="active-filter-chip is-hidden" id="activeSearchChip"></span>
+                            </div>
+                        </div>
+
+                        <div class="toolbar-right">
+                            <label for="sortSelect" class="sort-label">Sırala:</label>
+                            <select id="sortSelect" class="form-control sort-select">
+                                <option value="featured">Öne Çıkanlar</option>
+                                <option value="price_asc">En Uygun Fiyat</option>
+                                <option value="ending_soon">Süresi Yaklaşanlar</option>
+                                <option value="most_bids">En Çok Teklif Alan</option>
+                                <option value="newest">En Yeniler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="listings-grid" id="listingsGrid">
+                        <!-- Dynamically rendered listing cards -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard View (Panelim) -->
+        <section class="dashboard-section is-hidden" id="dashboardSection">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Yönetim Panelim</h1>
+                        <p class="dashboard-subtitle">
+                            Açtığın açık artırmalarda gelen teklifleri değerlendir, verdiğin tekliflerin sırasını takip et ve taleplerini yönet.
+                        </p>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="dashboardCreateBtn">+ Yeni İlan Oluştur</button>
+                </div>
+
+                <div class="dashboard-tabs" id="dashboardTabs">
+                    <button type="button" class="dash-tab is-active" data-dash-tab="my-listings">
+                        İlanlarım <span class="dash-badge" id="dashCountListings">0</span>
+                    </button>
+                    <button type="button" class="dash-tab" data-dash-tab="my-bids">
+                        Verdiğim Teklifler <span class="dash-badge" id="dashCountBids">0</span>
+                    </button>
+                    <button type="button" class="dash-tab" data-dash-tab="my-requests">
+                        İş Taleplerim <span class="dash-badge" id="dashCountRequests">0</span>
+                    </button>
+                    <button type="button" class="dash-tab" data-dash-tab="my-favorites">
+                        Favorilerim <span class="dash-badge" id="dashCountFavorites">0</span>
+                    </button>
+                </div>
+
+                <div class="dashboard-content" id="dashboardContent">
+                    <!-- Dynamically rendered dashboard panels -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark brand-mark-sm">ÇK</span>
+                <div>
+                    <strong>ÇalışKazan</strong>
+                    <p>Açık artırmalı iş, halı saha oyuncu desteği, taşımacılık, part-time ve freelance pazaryeri.</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <span>Tüm veriler tarayıcınızda güvenle saklanır.</span>
+                <button type="button" class="btn-link" id="footerResetDemoBtn">Demo Verilerini Sıfırla</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Listing Detail Modal -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailModalTitle">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <div class="modal-header-meta" id="detailModalBadges"></div>
+                <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-body" id="detailModalBody">
+                <!-- Dynamically rendered detail content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Listing Modal -->
+    <div class="modal-backdrop" id="createModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="createModalTitle">
+        <div class="modal-dialog modal-md">
+            <div class="modal-header">
+                <h2 id="createModalTitle">Yeni İlan Oluştur</h2>
+                <button type="button" class="modal-close" data-close-modal="createModal" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createListingForm" class="stack-form">
+                    <div class="create-type-switch" role="tablist">
+                        <button type="button" class="create-type-btn is-active" data-create-type="auction">
+                            <span class="ct-title">İş / Açık Artırma Ver</span>
+                            <span class="ct-desc">İşini yaz, gelen tekliflerden en uygununu seç</span>
+                        </button>
+                        <button type="button" class="create-type-btn" data-create-type="service">
+                            <span class="ct-title">Boş Zaman / Hizmet İlanı</span>
+                            <span class="ct-desc">Yapabileceğin işleri ve saatlerini paylaş</span>
+                        </button>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="createTitle">İlan Başlığı *</label>
+                            <input type="text" id="createTitle" class="form-control" required maxlength="100"
+                                placeholder="Örn: Cumartesi Akşam Halı Saha Kalecisi Aranıyor">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="createCategory">Kategori *</label>
+                            <select id="createCategory" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="createCity">Şehir *</label>
+                            <select id="createCity" class="form-control" required></select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="createDistrict">İlçe / Konum</label>
+                            <input type="text" id="createDistrict" class="form-control" placeholder="Örn: Kadıköy, Çankaya, Online">
+                        </div>
+                        <div class="form-group">
+                            <label for="createTags">Etiketler (virgülle ayır)</label>
+                            <input type="text" id="createTags" class="form-control" placeholder="Örn: Halı Saha, Kaleci, Acil">
+                        </div>
+                    </div>
+
+                    <!-- Auction-only fields -->
+                    <div id="createAuctionFields" class="conditional-fields">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="createMaxBudget">Tavan Bütçe (₺) *</label>
+                                <input type="number" id="createMaxBudget" class="form-control" min="50" step="10" value="600">
+                                <span class="field-hint">Teklifler bu tutarın altında yarışır.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="createDurationHours">Açık Artırma Süresi</label>
+                                <select id="createDurationHours" class="form-control">
+                                    <option value="3">3 Saat (Çok Acil)</option>
+                                    <option value="6">6 Saat</option>
+                                    <option value="12" selected>12 Saat</option>
+                                    <option value="24">24 Saat (1 Gün)</option>
+                                    <option value="48">48 Saat (2 Gün)</option>
+                                    <option value="72">72 Saat (3 Gün)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="createUrgent">
+                            <span>Acil ilan olarak işaretle (listede öne çıkar)</span>
+                        </label>
+                    </div>
+
+                    <!-- Service-only fields -->
+                    <div id="createServiceFields" class="conditional-fields is-hidden">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="createPrice">Talep Edilen Ücret (₺) *</label>
+                                <input type="number" id="createPrice" class="form-control" min="50" step="10" value="400">
+                            </div>
+                            <div class="form-group">
+                                <label for="createPriceUnit">Ücret Birimi</label>
+                                <select id="createPriceUnit" class="form-control">
+                                    <option value="Maç Başı">Maç Başı</option>
+                                    <option value="Saatlik">Saatlik</option>
+                                    <option value="Günlük">Günlük</option>
+                                    <option value="İş Başı">İş Başı</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="createAvailability">Müsaitlik / Boş Zamanların *</label>
+                            <input type="text" id="createAvailability" class="form-control"
+                                placeholder="Örn: Hafta içi 19:00 sonrası ve hafta sonu tüm gün">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="createDescription">İlan Detayı *</label>
+                        <textarea id="createDescription" class="form-control" rows="3" required
+                            placeholder="İşin kapsamı, tarih/saat, ekipman veya beklentileriniz hakkında net bilgi verin..."></textarea>
+                    </div>
+
+                    <div class="modal-footer-actions">
+                        <button type="button" class="btn btn-outline" data-close-modal="createModal">İptal</button>
+                        <button type="submit" class="btn btn-primary" id="createSubmitBtn">İlanı Yayınla</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile & Demo Settings Modal -->
+    <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="profileModalTitle">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h2 id="profileModalTitle">Profil &amp; Ayarlar</h2>
+                <button type="button" class="modal-close" data-close-modal="profileModal" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm" class="stack-form">
+                    <div class="form-group">
+                        <label for="profileNameInput">Ad Soyad / Ekip Adı</label>
+                        <input type="text" id="profileNameInput" class="form-control" required maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileCitySelect">Varsayılan Şehir</label>
+                        <select id="profileCitySelect" class="form-control"></select>
+                    </div>
+                    <div class="profile-danger-zone">
+                        <p>Başlangıç verilerine dönmek isterseniz tüm demo ilan ve teklifleri sıfırlayabilirsiniz.</p>
+                        <button type="button" class="btn btn-outline-danger btn-sm" id="modalResetDemoBtn">Demo Verilerini Sıfırla</button>
+                    </div>
+                    <div class="modal-footer-actions">
+                        <button type="button" class="btn btn-outline" data-close-modal="profileModal">Kapat</button>
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+</body>
+</html>
