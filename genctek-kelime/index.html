@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WORDLE // CEFR 1000 — Minimalist Kelime Stüdyosu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <main class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <div class="brand">WORDLE <span>// CEFR</span></div>
+          <span class="rank-badge" id="rank-badge">ÇIRAK</span>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="nav-btn" id="btn-open-vault">[ SÖZLÜK ]</button>
+          <button type="button" class="nav-btn" id="btn-open-stats">[ İSTATİSTİK ]</button>
+          <button type="button" class="nav-btn" id="btn-theme">[ TEMA: NOIR ]</button>
+          <button type="button" class="nav-btn" id="btn-sound">[ SES: AÇIK ]</button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><span id="score-label">PUAN</span>: <strong id="score-val">1000</strong></div>
+        <div class="stat-pill"><span id="streak-label">SERİ</span>: <strong id="streak-val">0</strong></div>
+        <div class="stat-pill"><span id="vault-label">HAZNE</span>: <strong id="vault-progress">0/85</strong></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="seg-group" id="mode-group" role="group" aria-label="Game Mode">
+          <button type="button" class="seg-btn active" data-mode="classic">KLASİK</button>
+          <button type="button" class="seg-btn" data-mode="daily">GÜNLÜK</button>
+          <button type="button" class="seg-btn" data-mode="hard">ZOR MOD</button>
+          <button type="button" class="seg-btn" data-mode="blitz">BLITZ 90s</button>
+        </div>
+        <div class="seg-group" id="lang-group" role="group" aria-label="Language">
+          <button type="button" class="seg-btn active" data-lang="TR">TR</button>
+          <button type="button" class="seg-btn" data-lang="EN">EN</button>
+        </div>
+        <div class="seg-group" id="level-group" role="group" aria-label="CEFR Level">
+          <button type="button" class="seg-btn active" data-level="A1">A1</button>
+          <button type="button" class="seg-btn" data-level="A2">A2</button>
+          <button type="button" class="seg-btn" data-level="B1">B1</button>
+          <button type="button" class="seg-btn" data-level="B2">B2</button>
+          <button type="button" class="seg-btn" data-level="C1">C1</button>
+          <button type="button" class="seg-btn" data-level="C2">C2</button>
+          <button type="button" class="seg-btn" data-level="MIX">MIX</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="blitz-bar" id="blitz-bar">
+      <div class="blitz-info">
+        <span class="blitz-timer" id="blitz-timer">90.0s</span>
+        <span class="blitz-meta" id="blitz-meta">COMBO x1.0 • 0 KELİME</span>
+        <div class="blitz-btns">
+          <button type="button" class="mini-btn" id="btn-blitz-action">[ BAŞLAT ]</button>
+          <button type="button" class="mini-btn" id="btn-blitz-skip">[ PAS ]</button>
+        </div>
+      </div>
+      <div class="blitz-track"><div class="blitz-fill" id="blitz-fill"></div></div>
+    </div>
+
+    <div class="status-bar" id="status-bar" aria-live="polite">
+      Sistem: 5 harfli hedef kelime kilitlendi. İlk tahminini gönder.
+    </div>
+
+    <div class="clue-strip" id="clue-strip">
+      <div class="clue-item" id="clue-term">
+        <span class="badge filled" id="hint-type">İSİM</span>
+        <span id="hint-meaning"></span>
+      </div>
+      <div class="clue-item" id="clue-sentence">
+        <span class="badge" id="sentence-badge">ÖRNEK</span>
+        <span id="hint-sentence"></span>
+      </div>
+      <div class="clue-item" id="clue-radar">
+        <span class="badge" id="radar-badge">RADAR</span>
+        <span class="radar-pattern" id="hint-radar"></span>
+        <span class="radar-legend" id="radar-legend">● Ünlü  ▪ Ünsüz</span>
+      </div>
+    </div>
+
+    <section class="board-wrap" aria-label="Grid">
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="jokers" aria-label="Abilities">
+      <button type="button" class="joker-btn" id="btn-hint">[ TERİM İPUCU (-150P) ]</button>
+      <button type="button" class="joker-btn" id="btn-reveal">[ HARF AL (-250P) ]</button>
+      <button type="button" class="joker-btn" id="btn-dead">[ ÖLÜ HARFLERİ ELE (-100P) ]</button>
+      <button type="button" class="joker-btn" id="btn-sentence">[ ÖRNEK CÜMLE (-200P) ]</button>
+      <button type="button" class="joker-btn" id="btn-radar">[ HARF RADARI (-120P) ]</button>
+    </section>
+
+    <section class="keyboard" id="keyboard" aria-label="Keyboard"></section>
+  </main>
+
+  <!-- End-of-Round Word Card Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-outcome">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-outcome" id="modal-outcome">DOĞRU TAHMİN</div>
+        <div class="modal-meta" id="modal-meta">1/5 • 1000P</div>
+      </div>
+      <div class="modal-word-row" id="modal-word-row"></div>
+      <div class="modal-badges">
+        <span class="badge filled" id="modal-level">A1</span>
+        <span class="badge" id="modal-type">İSİM</span>
+        <span class="badge" id="modal-xp">+120 XP</span>
+      </div>
+      <div class="modal-block">
+        <div class="modal-label" id="modal-meaning-label">TERİM ANLAMI</div>
+        <div class="modal-text" id="modal-meaning"></div>
+      </div>
+      <div class="modal-block">
+        <div class="modal-label" id="modal-example-label">ÖRNEK CÜMLE</div>
+        <div class="modal-example" id="modal-example"></div>
+      </div>
+      <div class="modal-actions-row">
+        <button type="button" class="secondary-btn" id="btn-modal-star">☆ KAYDET</button>
+        <button type="button" class="secondary-btn" id="btn-share">[ SONUCU KOPYALA ]</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="primary-btn" id="btn-new-word">[ YENİ KELİME ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1000-Word Vault & Flashcards Modal -->
+  <div class="modal-backdrop" id="vault-backdrop" role="dialog" aria-modal="true" aria-labelledby="vault-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-outcome" id="vault-title">KELİME HAZNESİ // 1000</div>
+        <button type="button" class="mini-btn" id="btn-close-vault">[ KAPAT ]</button>
+      </div>
+
+      <div class="vault-toolbar">
+        <div class="seg-group" id="vault-lang-group">
+          <button type="button" class="seg-btn active" data-vlang="TR">TR (500)</button>
+          <button type="button" class="seg-btn" data-vlang="EN">EN (500)</button>
+        </div>
+        <div class="seg-group" id="vault-status-group">
+          <button type="button" class="seg-btn active" data-vstatus="discovered">KEŞFEDİLEN</button>
+          <button type="button" class="seg-btn" data-vstatus="starred">YILDIZLI ★</button>
+          <button type="button" class="seg-btn" data-vstatus="missed">KAÇIRILAN</button>
+          <button type="button" class="seg-btn" data-vstatus="all">TÜMÜ</button>
+        </div>
+        <button type="button" class="mini-btn active-toggle" id="btn-flashcard-toggle">[ KART ÇALIŞ ]</button>
+      </div>
+
+      <div class="vault-filters-row">
+        <div class="seg-group" id="vault-level-group">
+          <button type="button" class="seg-btn active" data-vlevel="ALL">TÜMÜ</button>
+          <button type="button" class="seg-btn" data-vlevel="A1">A1</button>
+          <button type="button" class="seg-btn" data-vlevel="A2">A2</button>
+          <button type="button" class="seg-btn" data-vlevel="B1">B1</button>
+          <button type="button" class="seg-btn" data-vlevel="B2">B2</button>
+          <button type="button" class="seg-btn" data-vlevel="C1">C1</button>
+          <button type="button" class="seg-btn" data-vlevel="C2">C2</button>
+        </div>
+        <input type="text" class="vault-search" id="vault-search" placeholder="Kelime veya anlam ara..." autocomplete="off" />
+      </div>
+
+      <div class="vault-count-line" id="vault-count-line">0 kelime gösteriliyor</div>
+
+      <div class="vault-list" id="vault-list"></div>
+
+      <div class="flashcard-pane" id="flashcard-pane" style="display:none;">
+        <div class="flashcard-scene">
+          <div class="flashcard" id="flashcard" tabindex="0">
+            <div class="fc-front" id="fc-front">
+              <span class="badge filled" id="fc-level">A1</span>
+              <div class="fc-word" id="fc-word">KİTAP</div>
+              <div class="fc-hint" id="fc-flip-hint">Cevabı görmek için tıkla</div>
+            </div>
+            <div class="fc-back" id="fc-back">
+              <div class="fc-back-head">
+                <span class="badge filled" id="fc-back-level">A1</span>
+                <span class="badge" id="fc-back-type">İSİM</span>
+              </div>
+              <div class="fc-meaning" id="fc-meaning"></div>
+              <div class="fc-example" id="fc-example"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button type="button" class="secondary-btn" id="fc-prev">← ÖNCEKİ</button>
+          <button type="button" class="secondary-btn" id="fc-shuffle">KARIŞTIR</button>
+          <button type="button" class="secondary-btn" id="fc-star">☆</button>
+          <button type="button" class="secondary-btn" id="fc-next">SONRAKİ →</button>
+        </div>
+        <div class="fc-counter" id="fc-counter">1 / 1</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats & Achievements Modal -->
+  <div class="modal-backdrop" id="stats-backdrop" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-outcome" id="stats-title">PROFİL & İSTATİSTİKLER</div>
+        <button type="button" class="mini-btn" id="btn-close-stats">[ KAPAT ]</button>
+      </div>
+
+      <div class="xp-box">
+        <div class="xp-top">
+          <span class="badge filled" id="stats-rank">ÇIRAK</span>
+          <span class="xp-val" id="stats-xp-text">0 XP</span>
+        </div>
+        <div class="blitz-track"><div class="blitz-fill" id="stats-xp-fill"></div></div>
+      </div>
+
+      <div class="metrics-grid" id="metrics-grid"></div>
+
+      <div class="stats-split">
+        <div class="modal-block">
+          <div class="modal-label" id="dist-label">TAHMİN DAĞILIMI</div>
+          <div class="dist-chart" id="dist-chart"></div>
+        </div>
+
+        <div class="modal-block">
+          <div class="modal-label" id="mastery-label">CEFR HAKİMİYETİ</div>
+          <div class="mastery-grid" id="mastery-grid"></div>
+        </div>
+      </div>
+
+      <div class="modal-block">
+        <div class="modal-label" id="ach-label">BAŞARIMLAR (10)</div>
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blitz Summary Modal -->
+  <div class="modal-backdrop" id="blitz-backdrop" role="dialog" aria-modal="true" aria-labelledby="blitz-summary-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-outcome" id="blitz-summary-title">BLITZ 90s BİTTİ</div>
+        <button type="button" class="mini-btn" id="btn-close-blitz">[ KAPAT ]</button>
+      </div>
+      <div class="metrics-grid" id="blitz-summary-metrics"></div>
+      <div class="modal-block">
+        <div class="modal-label" id="blitz-words-label">TURDA KARŞILAŞILAN KELİMELER</div>
+        <div class="vault-list blitz-list" id="blitz-summary-list"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="primary-btn" id="btn-blitz-replay">[ YENİ BLITZ BAŞLAT ]</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="words-tr.js" defer></script>
+  <script src="words-en.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
